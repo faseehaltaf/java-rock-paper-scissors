@@ -12,6 +12,12 @@ public class Game {
 
     public void play(String playerChoice) {
 
+        playerChoice = normalize(playerChoice);
+        if (playerChoice == null) {
+            System.out.println("Invalid choice! Please enter Rock, Paper or Scissors.");
+            return;
+        }
+
         player.setChoice(playerChoice);
 
         String[] choices = {"Rock", "Paper", "Scissors"};
@@ -41,5 +47,23 @@ public class Game {
 
         System.out.println("Player Score: " + playerScore);
         System.out.println("Computer Score: " + computerScore);
+    }
+
+    // Accepts any letter case and extra spaces, e.g. "paper", " ROCK ", "sCiSsOrS"
+    private String normalize(String input) {
+        if (input == null) {
+            return null;
+        }
+        String value = input.trim().toLowerCase();
+        switch (value) {
+            case "rock":
+                return "Rock";
+            case "paper":
+                return "Paper";
+            case "scissors":
+                return "Scissors";
+            default:
+                return null;
+        }
     }
 }
